@@ -1,0 +1,78 @@
+[project]
+name = "lerbay"
+version = "0.1.0"
+description = "A project for automatically creating ebay listings from python"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "dicttoxml>=1.7.16",
+    "google-genai>=1.57.0",
+    "gspread>=6.2.1",
+    "heic2png>=1.2.0",
+    "notebook>=7.4.7",
+    "pandas>=2.3.3",
+    "pydantic>=2.0.0",
+    "pydantic-settings>=2.0.0",
+    "PySide6>=6.6.0",
+    "xmltodict>=1.0.2",
+]
+
+[tool.ruff]
+line-length = 88  # Match black's default
+target-version = "py314"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.black]
+line-length = 88
+target-version = ['py314']
+include = '\.pyi?$'
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+addopts = [
+    "-v",
+    "--strict-markers",
+    "--tb=short",
+    "--cov=.",
+    "--cov-report=term-missing",
+    "--cov-report=html",
+    "--cov-fail-under=70",
+]
+markers = [
+    "unit: Unit tests",
+    "integration: Integration tests",
+]
+
+[tool.coverage.run]
+source = ["."]
+omit = [
+    "*/tests/*",
+    "*/.venv/*",
+    "*/__pycache__/*",
+]
+
+[dependency-groups]
+dev = [
+    "black>=25.12.0",
+    "ruff>=0.14.10",
+    "pytest>=8.0.0",
+    "pytest-mock>=3.12.0",
+    "pytest-cov>=4.1.0",
+]
